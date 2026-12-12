@@ -1,17 +1,15 @@
 # Personal Portfolio Website
 
-A responsive personal portfolio website built with semantic **HTML5**, modular **CSS3**, and vanilla **JavaScript** — organized with reusable UI components and zero external build dependencies.
+A responsive personal portfolio website built with semantic **HTML5**, modular **CSS3**, and vanilla **JavaScript**, inspired by the cosmic dark-purple developer portfolio aesthetic (`#11071F` midnight plum canvas, ambient violet radial glows, frosted glassmorphism overlays, and an orbital tech-stack hub).
 
 ## Features
 
-- **Developer Profile & About**: Hero introduction, availability status, key stats, biography, and engineering impact highlights.
-- **Interactive Skills Section**: Category filter tabs (`All`, `Frontend`, `Backend`, `Tools & Cloud`) with accessible progress indicators.
-- **Interactive Projects Showcase**: Category filtering, live keyword/tech search, empty-state reset, and an accessible **Project Detail Modal** (`Esc` and backdrop close).
-- **Experience & Education Timeline**: Switchable view (`All (Side by Side)`, `Experience Only`, `Education Only`).
-- **Contact Information & Form Validation**:
-  - One-click copy for email and phone with toast feedback.
-  - Real-time & submit-time validation (`name`, `email` format, `subject`, `message` min/max length with live character counter and accessible `aria-invalid` / `aria-live` messages).
-- **Responsive Navigation & Theme**: Sticky header with scrollspy active state, mobile navigation drawer, light/dark theme toggle persisted in `localStorage`, and back-to-top button.
+- **Cosmic Hero & Profile**: Memoji-style developer portrait (`src/assets/avatar.svg`) inside a violet radial spotlight, hand-drawn arrow & oval annotations, animated role cursor (`|`), bio, and career metrics.
+- **Work Experience & Education**: 2×2 violet-gradient card grid with bespoke 3D-style SVG icons, interactive `Work Experience` / `Education` switcher, and `"Learn More"` detail modals.
+- **Skills & Orbital Tech Hub**: Interactive 13-badge orbital diagram with converging vector threads and concentric orbit rings, paired with category filters (`All`, `Frontend`, `Backend`, `Tools & Cloud`) and proficiency bars.
+- **Featured Projects Showcase**: Alternating glassmorphism description cards overlapping crisp white app UI mockups on dark pedestals, with category filtering, keyword search, and case-study modals.
+- **Contact & Form Validation**: Copyable email card, developer profile links, and a contact form with real-time `blur`/`input` validation, character counter (`0 / 500`), and accessible `aria-invalid` error messages.
+- **Responsive Navigation**: Sticky glassmorphic header with scrollspy active state, mobile drawer menu, and floating back-to-top button.
 
 ## Project Structure
 
@@ -23,28 +21,22 @@ personal-portfolio/
     ├── assets/
     │   └── avatar.svg
     ├── styles/
-    │   ├── tokens.css       # Color theme variables, spacing, typography, shadows
-    │   ├── base.css         # Resets, accessibility helpers, container, motion prefs
-    │   ├── layout.css       # Header, responsive grids, sections, breakpoints
-    │   └── components.css   # Buttons, cards, badges, timeline, form controls, modal, toast
+    │   ├── tokens.css
+    │   ├── base.css
+    │   ├── layout.css
+    │   └── components.css
     └── js/
         ├── data/
-        │   └── portfolioData.js  # Centralized developer data (easy to customize)
+        │   └── portfolioData.js
         ├── components/
-        │   ├── renderers.js      # Reusable DOM component factories
-        │   ├── modal.js          # Accessible project modal controller
-        │   └── toast.js          # Toast notification helper
+        │   ├── renderers.js
+        │   ├── modal.js
+        │   └── toast.js
         ├── utils/
-        │   ├── theme.js          # Light/dark theme manager
-        │   └── validation.js     # Form validation rules & live feedback
-        └── main.js               # App initialization, filters, scrollspy, mobile nav
+        │   └── validation.js
+        └── main.js
 ```
 
-## How to Run & Customize
+## Customize
 
-1. Open `index.html` directly in any browser, or serve locally:
-   ```powershell
-   python -m http.server 8080
-   ```
-   Then visit `http://localhost:8080`.
-2. Edit `src/js/data/portfolioData.js` to replace the sample developer profile, skills, projects, experience, education, and contact links with your own details.
+Edit `src/js/data/portfolioData.js` to update your name, bio, experience, education, orbital badges, skills, projects, and contact details.

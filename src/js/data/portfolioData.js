@@ -3,67 +3,166 @@
 
   /**
    * Centralized portfolio content data.
-   * Update this file to personalize profile details, skills, projects,
-   * experience, education, and contact information.
+   * Update this file to customize profile, experience, education, skills, projects, and contact info.
    */
   const portfolioData = {
     profile: {
-      name: "Alex Mercer",
-      brandMark: "AM.",
-      role: "Full-Stack Web Developer",
-      location: "Bengaluru, India",
-      availability: "Open to Software Engineering Roles",
-      headline: "Building fast, accessible, and maintainable web applications.",
-      intro:
-        "I design and engineer responsive user interfaces and reliable backend APIs. Focused on clean architecture, web standards, and measurable product performance.",
+      name: "Abdullah Shadan",
+      shortName: "Abdullah Shadan",
+      brandMark: "AS",
+      greetingLead: "Hello! I Am",
+      hookEyebrow: "A Developer who",
+      hookLine1: "Judges a product",
+      hookLine2Prefix: "by its",
+      hookHighlight: "craft",
+      hookSubcaption: "Because if the first impression doesn't spark clarity, what else can?",
+      roleHeadline: "I'm a Software Engineer.",
+      currentPrefix: "Currently, I'm a Full-Stack Developer building",
+      currentHighlight: "Web Apps & Design Systems",
+      bio: "A self-taught UI/UX engineer & web developer, crafting responsive digital products for 3+ years. I build fast, accessible interfaces that create an equilibrium between user delight and engineering reliability.",
       aboutParagraphs: [
-        "I am a software developer with 3+ years of experience crafting responsive web applications from initial wireframe to production deployment. My work bridges thoughtful frontend craft with solid backend engineering.",
-        "I care deeply about semantic HTML, accessible keyboard navigation, modular CSS systems, and predictable JavaScript state management. Outside of feature work, I enjoy mentoring junior developers and refining developer tooling."
+        "I specialize in turning complex product requirements into clean, intuitive web applications—from interactive component systems to scalable REST APIs.",
+        "Every interface I ship prioritizes semantic HTML, responsive layout fidelity across desktop, tablet, and mobile, and thoughtful micro-interactions."
       ],
       stats: [
         { value: "3+", label: "Years Experience" },
-        { value: "18+", label: "Projects Delivered" },
-        { value: "98%", label: "Lighthouse Score" }
-      ],
-      resumeHighlights: [
-        "Architected reusable UI component libraries across 4 production apps",
-        "Reduced initial page load times by 42% through asset & bundle optimization",
-        "Led accessibility audits achieving WCAG 2.1 AA compliance"
+        { value: "18+", label: "Shipped Products" },
+        { value: "99%", label: "Lighthouse Perf" }
       ]
     },
+
+    experience: [
+      {
+        id: "exp-1",
+        iconType: "bookmark",
+        title: "Frontend Platform Engineer",
+        organization: "Northstar Cloud",
+        period: "2024 — Present",
+        summary: "Architected reusable design system primitives and high-throughput SaaS dashboards for 40K+ users.",
+        highlights: [
+          "Built 24+ accessible UI components with zero-layout-shift responsive CSS Grid systems.",
+          "Cut Largest Contentful Paint from 3.1s to 1.5s via asset optimization and critical CSS.",
+          "Partnered with design teams to enforce WCAG 2.1 AA contrast and keyboard standards."
+        ]
+      },
+      {
+        id: "exp-2",
+        iconType: "bulb",
+        title: "Full-Stack Web Developer",
+        organization: "PixelForge Studio",
+        period: "2023 — 2024",
+        summary: "Delivered responsive client portals, RESTful Node.js APIs, and interactive data visualizations.",
+        highlights: [
+          "Engineered end-to-end client onboarding flows with real-time JavaScript validation.",
+          "Integrated PostgreSQL query caching to reduce dashboard load latency by 48%.",
+          "Maintained cross-browser parity across desktop, iPad, and mobile viewports."
+        ]
+      },
+      {
+        id: "exp-3",
+        iconType: "cup",
+        title: "UI/UX & Frontend Intern",
+        organization: "Crescent Digital Lab",
+        period: "2022 — 2023",
+        summary: "Translated Figma prototypes into semantic HTML5, modern CSS, and modular vanilla JavaScript.",
+        highlights: [
+          "Converted multi-screen Figma design files into responsive landing pages and web apps.",
+          "Built reusable modal, toast, and filterable card components without heavy frameworks."
+        ]
+      },
+      {
+        id: "exp-4",
+        iconType: "pin",
+        title: "Open-Source Contributor",
+        organization: "Web & UI Tooling",
+        period: "2021 — Present",
+        summary: "Contributed accessibility patches, documentation, and lightweight UI helpers to community repos.",
+        highlights: [
+          "Authored form-validation utilities and keyboard focus-trap helpers for vanilla JS apps.",
+          "Published starter templates focused on clean frontend folder organization."
+        ]
+      }
+    ],
+
+    education: [
+      {
+        id: "edu-1",
+        iconType: "bookmark",
+        title: "B.Tech in Computer Science",
+        organization: "B.S. Abdur Rahman Crescent Institute",
+        period: "2021 — 2025",
+        summary: "Focused on Web Engineering, Data Structures, Algorithms, and Human-Computer Interaction.",
+        highlights: [
+          "Built accessible full-stack capstone projects using semantic HTML, CSS Grid, and Node.js.",
+          "Led student web workshops covering responsive layouts and Git workflows."
+        ]
+      },
+      {
+        id: "edu-2",
+        iconType: "bulb",
+        title: "Frontend & Accessibility Specialist",
+        organization: "Meta / W3Cx Certifications",
+        period: "2024",
+        summary: "Completed applied coursework in responsive architecture, JavaScript testing, and WCAG 2.1.",
+        highlights: [
+          "Verified multi-device projects for keyboard navigation and screen-reader semantics."
+        ]
+      }
+    ],
+
+    skillsHeadlinePrefix: "I'm currently looking to join a",
+    skillsHeadlineHighlight: "cross-functional",
+    skillsHeadlineSuffix: "team",
+    skillsSubheadline: "that values improving people's lives through accessible, high-craft web engineering.",
+
+    orbitBadges: [
+      { name: "HTML5", short: "H5", category: "Frontend", color: "#E34F26" },
+      { name: "CSS3", short: "CSS", category: "Frontend", color: "#38BDF8" },
+      { name: "JavaScript", short: "JS", category: "Frontend", color: "#F7DF1E" },
+      { name: "React", short: "Re", category: "Frontend", color: "#61DAFB" },
+      { name: "TypeScript", short: "TS", category: "Frontend", color: "#3178C6" },
+      { name: "Figma", short: "Fg", category: "Frontend", color: "#A259FF" },
+      { name: "Next.js", short: "Nx", category: "Frontend", color: "#FFFFFF" },
+      { name: "Node.js", short: "Nd", category: "Backend", color: "#68A063" },
+      { name: "Express", short: "Ex", category: "Backend", color: "#CBD5E1" },
+      { name: "Python", short: "Py", category: "Backend", color: "#FFD43B" },
+      { name: "PostgreSQL", short: "PG", category: "Backend", color: "#60A5FA" },
+      { name: "Git", short: "Git", category: "Tools & Cloud", color: "#F05032" },
+      { name: "Docker", short: "Dk", category: "Tools & Cloud", color: "#2496ED" }
+    ],
 
     skills: [
       {
         id: "frontend",
         category: "Frontend",
-        summary: "Semantic markup, responsive layouts, and interactive UI engineering.",
+        summary: "Semantic HTML5, responsive CSS Grid/Flexbox, and modular JavaScript.",
         items: [
-          { name: "HTML5 & Accessibility", level: 95 },
-          { name: "CSS3 / Flexbox / Grid", level: 92 },
-          { name: "JavaScript (ES6+)", level: 90 },
-          { name: "React & TypeScript", level: 86 }
+          { name: "HTML5 & Accessibility", level: 96 },
+          { name: "CSS3 / Grid / Glassmorphism", level: 94 },
+          { name: "JavaScript (ES6+) & DOM", level: 92 },
+          { name: "React & TypeScript", level: 88 }
         ]
       },
       {
         id: "backend",
         category: "Backend",
-        summary: "RESTful APIs, authentication, data modeling, and server logic.",
+        summary: "REST APIs, authentication, relational schemas, and validation.",
         items: [
-          { name: "Node.js & Express", level: 85 },
-          { name: "Python & FastAPI", level: 80 },
-          { name: "PostgreSQL & SQL", level: 82 },
-          { name: "REST & GraphQL APIs", level: 84 }
+          { name: "Node.js & Express", level: 86 },
+          { name: "Python & FastAPI", level: 82 },
+          { name: "PostgreSQL & SQLite", level: 84 },
+          { name: "REST API Architecture", level: 88 }
         ]
       },
       {
         id: "tools",
         category: "Tools & Cloud",
-        summary: "Version control, testing workflows, CI/CD, and deployment.",
+        summary: "Version control, Figma handoff, testing, and container workflows.",
         items: [
-          { name: "Git & GitHub Actions", level: 90 },
-          { name: "Docker & Linux CLI", level: 78 },
+          { name: "Git & GitHub Actions", level: 91 },
+          { name: "Figma Design Systems", level: 88 },
           { name: "Playwright & Jest", level: 82 },
-          { name: "Figma & Design Systems", level: 85 }
+          { name: "Docker & Linux CLI", level: 79 }
         ]
       }
     ],
@@ -72,157 +171,78 @@
       {
         id: "pulseboard-analytics",
         title: "PulseBoard Analytics",
+        eyebrow: "Featured Project",
         category: "Full-Stack",
         year: "2026",
-        role: "Lead Frontend & API Developer",
+        role: "Lead Frontend & API Engineer",
         summary:
-          "Real-time SaaS metrics dashboard featuring customizable KPI widgets, role-based workspaces, and CSV/PDF reporting.",
+          "A web app for visualizing real-time product telemetry. View active user funnels, top performing routes, latency percentiles, and export weekly insight snapshots with zero-lag filtering.",
         description:
-          "PulseBoard enables product teams to monitor user retention, funnel conversion, and error budgets in one unified workspace. Built with modular chart components and optimistic UI updates.",
+          "PulseBoard empowers engineering and product teams to track retention cohorts, API error budgets, and conversion metrics in one unified workspace.",
         highlights: [
-          "Designed a responsive 12-column CSS Grid dashboard layout adapting seamlessly to tablet and mobile screens.",
-          "Implemented debounced query filtering and client-side caching to cut redundant API calls by 55%.",
-          "Added keyboard-navigable data tables and screen-reader-friendly chart summaries."
+          "Responsive 12-column CSS Grid dashboard adapting cleanly to tablet and mobile.",
+          "Debounced search & client-side caching cut redundant API requests by 55%.",
+          "Accessible keyboard navigation and high-contrast data visualization cards."
         ],
-        tech: ["JavaScript", "HTML/CSS", "Node.js", "PostgreSQL"],
-        liveUrl: "https://example.com/pulseboard",
-        repoUrl: "https://github.com/example/pulseboard",
-        accent: "blue"
+        tech: ["JavaScript", "CSS Grid", "Node.js", "PostgreSQL"],
+        liveUrl: "https://github.com/Shadan-2026",
+        repoUrl: "https://github.com/Shadan-2026/personal-portfolio",
+        mockupVariant: "analytics"
       },
       {
-        id: "kitui-design-system",
-        title: "KitUI Component System",
+        id: "sprintflow-workspace",
+        title: "SprintFlow Workspace",
+        eyebrow: "Featured Project",
         category: "Frontend",
         year: "2025",
-        role: "Creator & Maintainer",
+        role: "Creator & UI Architect",
         summary:
-          "Zero-dependency accessible UI component kit built with semantic HTML, CSS custom properties, and vanilla JavaScript.",
+          "A collaborative sprint board & API contract workspace. Organize engineering tasks, inspect endpoint payloads, track release milestones, and switch seamlessly between light and cosmic dark modes.",
         description:
-          "Created a lightweight design system covering modals, accordions, tabs, toasts, and form validation primitives for teams wanting zero framework lock-in.",
+          "Designed for fast-moving engineering squads who want clean keyboard shortcuts, modular UI primitives, and instant browser persistence.",
         highlights: [
-          "Standardized design tokens for spacing, typography, and light/dark theming via CSS variables.",
-          "Built automated accessibility and keyboard focus-trap utilities for overlays.",
-          "Documented interactive component previews with copyable snippets."
+          "Built zero-dependency modal, toast, and inline validation components in vanilla JS.",
+          "Implemented filterable task lanes with responsive mobile drawer navigation.",
+          "Kept total frontend bundle ultra-lean for sub-second first contentful paint."
         ],
-        tech: ["HTML5", "CSS Variables", "Vanilla JS", "WCAG 2.1"],
-        liveUrl: "https://example.com/kitui",
-        repoUrl: "https://github.com/example/kitui",
-        accent: "teal"
+        tech: ["HTML5", "Vanilla JS", "CSS Tokens", "REST API"],
+        liveUrl: "https://github.com/Shadan-2026",
+        repoUrl: "https://github.com/Shadan-2026/personal-portfolio",
+        mockupVariant: "workspace"
       },
       {
-        id: "sprintflow-tracker",
-        title: "SprintFlow Issue Tracker",
-        category: "Full-Stack",
-        year: "2025",
-        role: "Full-Stack Engineer",
-        summary:
-          "Kanban and backlog management web app with drag-and-drop columns, sprint velocity charts, and webhook notifications.",
-        description:
-          "A lightweight project management tool tailored for small engineering squads. Supports keyboard shortcuts, instant search, and markdown issue templates.",
-        highlights: [
-          "Engineered accessible drag-and-drop and keyboard move controls across task columns.",
-          "Built REST endpoints with input validation, pagination, and rate limiting.",
-          "Reduced bundle size under 45 KB gzipped for fast mobile load times."
-        ],
-        tech: ["TypeScript", "React", "Express", "SQLite"],
-        liveUrl: "https://example.com/sprintflow",
-        repoUrl: "https://github.com/example/sprintflow",
-        accent: "indigo"
-      },
-      {
-        id: "apidoc-inspector",
-        title: "SchemaLens API Inspector",
+        id: "schemalens-inspector",
+        title: "SchemaLens API Tester",
+        eyebrow: "Featured Project",
         category: "API & Tools",
-        year: "2024",
+        year: "2025",
         role: "Sole Developer",
         summary:
-          "Browser-based OpenAPI spec explorer and request tester with environment variable presets and JSON diffing.",
+          "A browser-based OpenAPI explorer and request workbench. Validate JSON schemas locally, save environment presets, and inspect response timings in a distraction-free dark interface.",
         description:
-          "Helps backend and frontend engineers inspect OpenAPI 3.1 contracts, validate sample payloads locally, and generate typed fetch clients.",
+          "Helps frontend and backend engineers test endpoints and verify JSON schema compliance without leaving the browser.",
         highlights: [
-          "Parsed OpenAPI schemas directly in the browser with clear validation error pointers.",
-          "Added localStorage workspace persistence so developers keep request collections across sessions.",
-          "Implemented dark mode syntax highlighting and one-click cURL export."
+          "LocalStorage collection persistence across browser reloads.",
+          "Instant payload validation with clear field-level error reporting.",
+          "One-click cURL snippet copy with accessible toast notifications."
         ],
-        tech: ["JavaScript", "OpenAPI", "CSS Grid", "Web Storage"],
-        liveUrl: "https://example.com/schemalens",
-        repoUrl: "https://github.com/example/schemalens",
-        accent: "amber"
-      }
-    ],
-
-    experience: [
-      {
-        id: "exp-1",
-        type: "experience",
-        title: "Software Engineer — Frontend Platform",
-        organization: "Northstar Cloud Systems",
-        location: "Bengaluru, India",
-        period: "2024 — Present",
-        summary:
-          "Building customer-facing web consoles and reusable UI components used by 40,000+ monthly active users.",
-        highlights: [
-          "Developed a modular form validation and table component suite shared across 6 product squads.",
-          "Improved Core Web Vitals (LCP from 3.1s to 1.6s) through CSS optimization and lazy loading.",
-          "Collaborated with UX designers to ensure responsive parity across desktop, tablet, and mobile breakpoints."
-        ]
-      },
-      {
-        id: "exp-2",
-        type: "experience",
-        title: "Junior Web Developer",
-        organization: "PixelForge Digital Studio",
-        location: "Remote",
-        period: "2022 — 2024",
-        summary:
-          "Delivered responsive client websites, interactive landing pages, and custom REST integrations.",
-        highlights: [
-          "Converted Figma design systems into semantic HTML, modular CSS, and vanilla JavaScript components.",
-          "Implemented client-side and server-side contact form validation, spam throttling, and email webhooks.",
-          "Maintained cross-browser compatibility and automated smoke tests for 12 client deployments."
-        ]
-      }
-    ],
-
-    education: [
-      {
-        id: "edu-1",
-        type: "education",
-        title: "B.Tech in Computer Science & Engineering",
-        organization: "National Institute of Technology",
-        location: "India",
-        period: "2018 — 2022",
-        summary:
-          "Graduated with First Class Honors (CGPA: 8.8/10). Focused on Web Technologies, Algorithms, and Human-Computer Interaction.",
-        highlights: [
-          "Capstone Project: Accessible Campus Resource Portal built with semantic web standards.",
-          "Web Lead for the university Developer Student Club, organizing frontend workshops for 200+ peers."
-        ]
-      },
-      {
-        id: "edu-2",
-        type: "education",
-        title: "Meta Front-End & Web Accessibility Certification",
-        organization: "Coursera / W3Cx",
-        location: "Online",
-        period: "2023",
-        summary:
-          "Completed intensive specialization covering responsive UI architecture, JavaScript testing, and WCAG 2.1 accessibility.",
-        highlights: [
-          "Built 5 graded capstone interfaces verified for keyboard navigation and screen-reader support."
-        ]
+        tech: ["JavaScript", "OpenAPI", "Web Storage", "Fetch API"],
+        liveUrl: "https://github.com/Shadan-2026",
+        repoUrl: "https://github.com/Shadan-2026/personal-portfolio",
+        mockupVariant: "analytics"
       }
     ],
 
     contact: {
-      email: "alex.mercer.dev@example.com",
-      phone: "+91 98765 43210",
-      location: "Bengaluru, India (IST / UTC+5:30)",
+      invite:
+        "I'm currently looking to join a cross-functional team that values improving people's lives through accessible design, or have a project in mind? Let's connect.",
+      email: "contact@abdullahshadan.dev",
+      location: "Chennai / Bengaluru, India (IST)",
       responseTime: "Usually responds within 24 hours",
       socials: [
-        { label: "GitHub", url: "https://github.com/example", handle: "github.com/alexmercer" },
-        { label: "LinkedIn", url: "https://linkedin.com/in/example", handle: "linkedin.com/in/alexmercer" },
-        { label: "CodePen", url: "https://codepen.io/example", handle: "codepen.io/alexmercer" }
+        { label: "GitHub", url: "https://github.com/Shadan-2026", icon: "github" },
+        { label: "LinkedIn", url: "https://linkedin.com", icon: "linkedin" },
+        { label: "Portfolio", url: "https://shadan-2026.github.io/personal-portfolio", icon: "globe" }
       ]
     }
   };

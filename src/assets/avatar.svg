@@ -1,36 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Developer geometric portrait illustration">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Developer Memoji portrait with laptop">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.06" />
+    <radialGradient id="spotGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9857D3" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#7127BA" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#11071F" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="laptopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#94A3B8" />
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2563eb" />
-      <stop offset="100%" stop-color="#0284c7" />
+    <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4C1D95" />
+      <stop offset="100%" stop-color="#1E1B4B" />
     </linearGradient>
   </defs>
-  <rect width="320" height="320" rx="32" fill="url(#bgGrad)" />
-  <circle cx="255" cy="65" r="26" fill="#0ea5e9" opacity="0.18" />
-  <circle cx="62" cy="248" r="18" fill="#2563eb" opacity="0.15" />
-  <!-- Shoulders -->
-  <path d="M72 288 C72 224, 114 198, 160 198 C206 198, 248 224, 248 288 Z" fill="url(#accentGrad)" />
-  <path d="M132 198 L160 226 L188 198 Z" fill="#f8fafc" opacity="0.92" />
-  <!-- Neck -->
-  <rect x="142" y="164" width="36" height="42" rx="14" fill="#e2b49a" />
-  <!-- Head -->
-  <rect x="112" y="76" width="96" height="106" rx="44" fill="#f1c7ae" />
+  <!-- Ambient Spotlight -->
+  <circle cx="160" cy="156" r="148" fill="url(#spotGlow)" />
+
+  <!-- Shoulders / Hoodie -->
+  <path d="M78 242 C78 196, 114 176, 160 176 C206 176, 242 196, 242 242 Z" fill="url(#shirtGrad)" />
+
+  <!-- Neck & Head -->
+  <rect x="145" y="150" width="30" height="32" rx="12" fill="#D9A384" />
+  <rect x="115" y="72" width="90" height="96" rx="42" fill="#E8B89A" />
+
+  <!-- Ears -->
+  <circle cx="114" cy="122" r="10" fill="#DFA887" />
+  <circle cx="206" cy="122" r="10" fill="#DFA887" />
+
   <!-- Hair -->
-  <path d="M110 116 C110 70, 146 56, 174 60 C202 64, 212 86, 210 116 C200 94, 178 90, 152 92 C132 94, 118 104, 110 116 Z" fill="#1e293b" />
-  <!-- Glasses -->
-  <rect x="124" y="114" width="30" height="20" rx="6" fill="none" stroke="#1e293b" stroke-width="3.5" />
-  <rect x="166" y="114" width="30" height="20" rx="6" fill="none" stroke="#1e293b" stroke-width="3.5" />
-  <line x1="154" y1="123" x2="166" y2="123" stroke="#1e293b" stroke-width="3.5" />
-  <!-- Eyes -->
-  <circle cx="139" cy="124" r="3" fill="#0f172a" />
-  <circle cx="181" cy="124" r="3" fill="#0f172a" />
+  <path d="M113 110 C112 68, 142 54, 168 58 C196 60, 208 82, 207 110 C197 88, 178 86, 154 88 C134 90, 122 98, 113 110 Z" fill="#1F162D" />
+  <path d="M126 70 Q158 52 192 72" fill="none" stroke="#36284D" stroke-width="5" stroke-linecap="round" opacity="0.6" />
+
+  <!-- Light Beard Shadow -->
+  <path d="M122 132 C122 158, 140 168, 160 168 C180 168, 198 158, 198 132 C194 146, 180 156, 160 156 C140 156, 126 146, 122 132 Z" fill="#2A1E38" opacity="0.55" />
+
+  <!-- Glasses & Eyes -->
+  <rect x="126" y="108" width="28" height="20" rx="6" fill="rgba(255,255,255,0.08)" stroke="#1E1630" stroke-width="3.5" />
+  <rect x="166" y="108" width="28" height="20" rx="6" fill="rgba(255,255,255,0.08)" stroke="#1E1630" stroke-width="3.5" />
+  <line x1="154" y1="117" x2="166" y2="117" stroke="#1E1630" stroke-width="3.5" />
+  <circle cx="140" cy="118" r="3" fill="#140C24" />
+  <circle cx="180" cy="118" r="3" fill="#140C24" />
+
   <!-- Smile -->
-  <path d="M146 150 Q160 160 174 150" fill="none" stroke="#9a5b44" stroke-width="3.5" stroke-linecap="round" />
-  <!-- Code badge -->
-  <rect x="188" y="220" width="84" height="40" rx="12" fill="#0f172a" />
-  <text x="230" y="245" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" font-weight="700" fill="#38bdf8">&lt;/&gt;</text>
+  <path d="M148 144 Q160 152 172 144" fill="none" stroke="#8C523E" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Open Silver Laptop -->
+  <rect x="76" y="190" width="168" height="92" rx="12" fill="url(#laptopGrad)" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="82" y="196" width="156" height="80" rx="8" fill="#F1F5F9" opacity="0.55" />
+  <!-- Apple-like / Emblem Glow on Lid -->
+  <circle cx="160" cy="236" r="11" fill="#FFFFFF" opacity="0.92" />
+  <path d="M155 236 L159 240 L166 232" fill="none" stroke="#7127BA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

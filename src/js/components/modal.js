@@ -2,7 +2,7 @@
   "use strict";
 
   /**
-   * Accessible modal controller for project architecture details.
+   * Accessible modal controller for Featured Projects and Work/Education details.
    */
   function createProjectModal() {
     const backdrop = document.getElementById("project-modal");
@@ -27,73 +27,93 @@
       lastFocusedEl = null;
     }
 
-    function open(project, triggerEl) {
+    function open(item, triggerEl) {
       lastFocusedEl = triggerEl || document.activeElement;
 
-      categoryEl.textContent = project.category + " • " + project.year;
-      titleEl.textContent = project.title;
-      roleEl.textContent = "Role: " + project.role;
+      const badgeText = item.category
+        ? item.category + (item.year ? " • " + item.year : "")
+        : item.period || "Details";
+      categoryEl.textContent = badgeText;
+      titleEl.textContent = item.title;
+      roleEl.textContent = item.role
+        ? "Role: " + item.role
+        : item.organization || "";
 
       bodyEl.replaceChildren();
       const desc = document.createElement("p");
-      desc.textContent = project.description;
+      desc.textContent = item.description || item.summary || "";
       bodyEl.appendChild(desc);
 
-      const listHeading = document.createElement("h4");
-      listHeading.textContent = "Key Engineering Highlights";
-      listHeading.style.color = "var(--text-primary)";
-      listHeading.style.marginTop = "0.5rem";
-      bodyEl.appendChild(listHeading);
+      if (item.highlights && item.highlights.length) {
+        const listHeading = document.createElement("h4");
+        listHeading.textContent = "Key Highlights";
+        listHeading.style.color = "#ffffff";
+        listHeading.style.marginTop = "0.35rem";
+        bodyEl.appendChild(listHeading);
 
-      const ul = document.createElement("ul");
-      ul.className = "checklist";
-      project.highlights.forEach(function (item) {
-        const li = document.createElement("li");
-        li.className = "checklist-item";
+        const ul = document.createElement("ul");
+        ul.className = "checklist";
+        item.highlights.forEach(function (point) {
+          const li = document.createElement("li");
+          li.className = "checklist-item";
 
-        const icon = document.createElement("span");
-        icon.className = "checklist-icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.textContent = "✓";
+          const icon = document.createElement("span");
+          icon.className = "checklist-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = "✓";
 
-        const text = document.createElement("span");
-        text.textContent = item;
+          const text = document.createElement("span");
+          text.textContent = point;
 
-        li.appendChild(icon);
-        li.appendChild(text);
-        ul.appendChild(li);
-      });
-      bodyEl.appendChild(ul);
+          li.appendChild(icon);
+          li.appendChild(text);
+          ul.appendChild(li);
+        });
+        bodyEl.appendChild(ul);
+      }
 
-      const techWrap = document.createElement("div");
-      techWrap.className = "tag-list";
-      techWrap.style.marginTop = "0.5rem";
-      project.tech.forEach(function (tag) {
-        const span = document.createElement("span");
-        span.className = "badge";
-        span.textContent = tag;
-        techWrap.appendChild(span);
-      });
-      bodyEl.appendChild(techWrap);
+      if (item.tech && item.tech.length) {
+        const techWrap = document.createElement("div");
+        techWrap.className = "showcase-tags";
+        item.tech.forEach(function (tag) {
+          const span = document.createElement("span");
+          span.className = "badge";
+          span.textContent = tag;
+          techWrap.appendChild(span);
+        });
+        bodyEl.appendChild(techWrap);
+      }
 
       footerEl.replaceChildren();
 
-      const repoLink = document.createElement("a");
-      repoLink.className = "btn btn-secondary btn-sm";
-      repoLink.href = project.repoUrl;
-      repoLink.target = "_blank";
-      repoLink.rel = "noopener noreferrer";
-      repoLink.textContent = "Source Code";
+      if (item.repoUrl) {
+        const repoLink = document.createElement("a");
+        repoLink.className = "btn btn-secondary btn-sm";
+        repoLink.href = item.repoUrl;
+        repoLink.target = "_blank";
+        repoLink.rel = "noopener noreferrer";
+        repoLink.textContent = "Source Code";
+        footerEl.appendChild(repoLink);
+      }
 
-      const liveLink = document.createElement("a");
-      liveLink.className = "btn btn-primary btn-sm";
-      liveLink.href = project.liveUrl;
-      liveLink.target = "_blank";
-      liveLink.rel = "noopener noreferrer";
-      liveLink.textContent = "Live Preview ↗";
+      if (item.liveUrl) {
+        const liveLink = document.createElement("a");
+        liveLink.className = "btn btn-primary btn-sm";
+        liveLink.href = item.liveUrl;
+        liveLink.target = "_blank";
+        liveLink.rel = "noopener noreferrer";
+        liveLink.textContent = "Live Preview ↗";
+        footerEl.appendChild(liveLink);
+      }
 
-      footerEl.appendChild(repoLink);
-      footerEl.appendChild(liveLink);
+      if (!item.repoUrl && !item.liveUrl) {
+        const doneBtn = document.createElement("button");
+        doneBtn.type = "button";
+        doneBtn.className = "btn btn-primary btn-sm";
+        doneBtn.textContent = "Close";
+        doneBtn.addEventListener("click", close);
+        footerEl.appendChild(doneBtn);
+      }
 
       backdrop.hidden = false;
       document.body.style.overflow = "hidden";

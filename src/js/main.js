@@ -9,55 +9,127 @@
 
     if (!data || !renderers) return;
 
-    // 1. Theme initialization
-    app.theme.initThemeToggle(
-      document.getElementById("theme-toggle"),
-      document.getElementById("theme-icon")
-    );
-
-    // 2. Render Profile & About Sections
+    // 1. Render Hero & Profile
     function renderProfile() {
       const p = data.profile;
-      document.getElementById("brand-mark").textContent = p.brandMark;
-      document.getElementById("brand-name").textContent = p.name;
-      document.getElementById("hero-availability").textContent = p.availability;
-      document.getElementById("hero-heading").textContent = p.headline;
-      document.getElementById("hero-intro").textContent = p.intro;
+      document.getElementById("brand-name").textContent = p.shortName;
+      document.getElementById("hero-greeting-lead").textContent = p.greetingLead;
+      document.getElementById("hero-greeting-name").textContent = p.name;
+      document.getElementById("hero-hook-eyebrow").textContent = p.hookEyebrow;
+      document.getElementById("hero-hook-line1").textContent = p.hookLine1;
+      document.getElementById("hero-hook-line2-prefix").textContent = p.hookLine2Prefix;
+      document.getElementById("hero-hook-highlight").textContent = p.hookHighlight;
+      document.getElementById("hero-hook-sub").textContent = p.hookSubcaption;
 
-      const statsEl = document.getElementById("hero-stats");
-      statsEl.replaceChildren();
+      document.getElementById("hero-role-text").textContent = p.roleHeadline;
+      document.getElementById("hero-current-prefix").textContent = p.currentPrefix;
+      document.getElementById("hero-current-highlight").textContent = p.currentHighlight;
+      document.getElementById("hero-bio").textContent = p.bio;
+
+      const metricsEl = document.getElementById("hero-metrics");
+      metricsEl.replaceChildren();
       p.stats.forEach(function (stat) {
         const box = renderers.el("div");
-        box.appendChild(renderers.el("span", "stat-value", stat.value));
-        box.appendChild(renderers.el("span", "stat-label", stat.label));
-        statsEl.appendChild(box);
-      });
-
-      const aboutCopy = document.getElementById("about-copy");
-      aboutCopy.replaceChildren();
-      p.aboutParagraphs.forEach(function (para) {
-        aboutCopy.appendChild(renderers.el("p", "", para));
-      });
-
-      const highlightsEl = document.getElementById("about-highlights");
-      highlightsEl.replaceChildren();
-      p.resumeHighlights.forEach(function (item) {
-        const li = renderers.el("li", "checklist-item");
-        const icon = renderers.el("span", "checklist-icon", "✓");
-        icon.setAttribute("aria-hidden", "true");
-        li.appendChild(icon);
-        li.appendChild(renderers.el("span", "", item));
-        highlightsEl.appendChild(li);
+        box.appendChild(renderers.el("span", "metric-value", stat.value));
+        box.appendChild(renderers.el("span", "metric-label", stat.label));
+        metricsEl.appendChild(box);
       });
 
       document.getElementById("footer-copy").textContent =
         "© " + new Date().getFullYear() + " " + p.name + " • Built with HTML, CSS & JavaScript.";
     }
 
-    // 3. Skills Section with Interactive Category Filter
+    // 2. Work Experience & Education Switcher + Detail Modal
+    const detailModal = app.modal.createProjectModal();
+    let activeJourneyTab = "experience";
+
+    function renderJourney() {
+      const gridEl = document.getElementById("experience-grid");
+      const headingEl = document.getElementById("experience-heading");
+      const tabs = document.querySelectorAll("[data-journey-tab]");
+
+      tabs.forEach(function (btn) {
+        const active = btn.dataset.journeyTab === activeJourneyTab;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      const items =
+        activeJourneyTab === "education" ? data.education : data.experience;
+      if (headingEl) {
+        headingEl.textContent =
+          activeJourneyTab === "education" ? "Education" : "Work Experience";
+      }
+
+      gridEl.replaceChildren();
+      items.forEach(function (entry) {
+        gridEl.appendChild(
+          renderers.createExperienceCard(entry, function (selected, triggerBtn) {
+            detailModal.open(selected, triggerBtn);
+          })
+        );
+      });
+    }
+
+    document.querySelectorAll("[data-journey-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeJourneyTab = btn.dataset.journeyTab;
+        renderJourney();
+      });
+    });
+
+    // 3. Skills Section + Signature Orbital Tech Diagram
     let activeSkillCategory = "All";
 
+    function renderOrbitBadges() {
+      const wrap = document.getElementById("orbit-badges-wrap");
+      if (!wrap) return;
+
+      const row1Items = data.orbitBadges.slice(0, 7);
+      const row2Items = data.orbitBadges.slice(7);
+
+      function buildRow(items) {
+        const row = renderers.el("div", "orbit-badge-row");
+        items.forEach(function (badge) {
+          const isMatch =
+            activeSkillCategory === "All" || badge.category === activeSkillCategory;
+          const node = renderers.el(
+            "button",
+            "orbit-badge" + (isMatch ? "" : " is-dimmed")
+          );
+          node.type = "button";
+          node.style.color = badge.color;
+          node.setAttribute("aria-label", badge.name + " (" + badge.category + ")");
+          node.textContent = badge.short;
+
+          const tip = renderers.el("span", "orbit-badge-tooltip", badge.name);
+          node.appendChild(tip);
+
+          node.addEventListener("click", function () {
+            activeSkillCategory = badge.category;
+            renderSkills();
+          });
+
+          row.appendChild(node);
+        });
+        return row;
+      }
+
+      wrap.replaceChildren();
+      wrap.appendChild(buildRow(row1Items));
+      wrap.appendChild(buildRow(row2Items));
+    }
+
     function renderSkills() {
+      document.getElementById("skills-headline-prefix").textContent =
+        data.skillsHeadlinePrefix;
+      document.getElementById("skills-headline-highlight").textContent =
+        data.skillsHeadlineHighlight;
+      document.getElementById("skills-headline-suffix").textContent =
+        data.skillsHeadlineSuffix;
+      document.getElementById("skills-subheadline").textContent =
+        data.skillsSubheadline;
+
       const filtersEl = document.getElementById("skill-filters");
       const gridEl = document.getElementById("skills-grid");
 
@@ -77,6 +149,8 @@
         );
       });
 
+      renderOrbitBadges();
+
       const visibleGroups =
         activeSkillCategory === "All"
           ? data.skills
@@ -90,8 +164,7 @@
       });
     }
 
-    // 4. Projects Section with Category Filter, Search & Detail Modal
-    const projectModal = app.modal.createProjectModal();
+    // 4. Featured Projects Showcase with Filter & Search
     let activeProjectCategory = "All";
     let projectSearchQuery = "";
 
@@ -139,9 +212,9 @@
         empty.appendChild(
           renderers.el("p", "", "No projects matched your current filter or search.")
         );
-        const resetBtn = renderers.el("button", "btn btn-secondary btn-sm", "Reset Filters");
+        const resetBtn = renderers.el("button", "btn btn-cosmic", "Reset Filters");
         resetBtn.type = "button";
-        resetBtn.style.marginTop = "0.75rem";
+        resetBtn.style.marginTop = "0.85rem";
         resetBtn.addEventListener("click", function () {
           activeProjectCategory = "All";
           projectSearchQuery = "";
@@ -154,10 +227,10 @@
         return;
       }
 
-      filtered.forEach(function (project) {
+      filtered.forEach(function (project, index) {
         gridEl.appendChild(
-          renderers.createProjectCard(project, function (selected, triggerBtn) {
-            projectModal.open(selected, triggerBtn);
+          renderers.createFeaturedProjectRow(project, index, function (selected, triggerBtn) {
+            detailModal.open(selected, triggerBtn);
           })
         );
       });
@@ -171,43 +244,7 @@
       });
     }
 
-    // 5. Experience & Education Interactive Switcher
-    let activeJourneyView = "all";
-
-    function renderJourney() {
-      const gridEl = document.getElementById("journey-grid");
-      const tabButtons = document.querySelectorAll("[data-journey-view]");
-
-      tabButtons.forEach(function (btn) {
-        const isCurrent = btn.dataset.journeyView === activeJourneyView;
-        btn.classList.toggle("is-active", isCurrent);
-        btn.setAttribute("aria-selected", String(isCurrent));
-      });
-
-      gridEl.classList.toggle("is-split", activeJourneyView === "all");
-      gridEl.replaceChildren();
-
-      if (activeJourneyView === "all" || activeJourneyView === "experience") {
-        gridEl.appendChild(
-          renderers.createTimelineColumn("Work Experience", data.experience)
-        );
-      }
-
-      if (activeJourneyView === "all" || activeJourneyView === "education") {
-        gridEl.appendChild(
-          renderers.createTimelineColumn("Education & Certifications", data.education)
-        );
-      }
-    }
-
-    document.querySelectorAll("[data-journey-view]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeJourneyView = btn.dataset.journeyView;
-        renderJourney();
-      });
-    });
-
-    // 6. Contact Info & Form Validation
+    // 5. Contact Info & Form Validation
     function copyText(value, label) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard
@@ -225,13 +262,15 @@
 
     function renderContactInfo() {
       const c = data.contact;
+      document.getElementById("contact-invite").textContent = c.invite;
+
       const listEl = document.getElementById("contact-info-list");
       listEl.replaceChildren();
       listEl.appendChild(renderers.createContactItem("Email", c.email, c.email, copyText));
-      listEl.appendChild(renderers.createContactItem("Phone", c.phone, c.phone, copyText));
       listEl.appendChild(renderers.createContactItem("Location", c.location, "", copyText));
-
-      document.getElementById("contact-response-time").textContent = c.responseTime;
+      listEl.appendChild(
+        renderers.createContactItem("Availability", c.responseTime, "", copyText)
+      );
 
       const socialsEl = document.getElementById("social-links");
       socialsEl.replaceChildren();
@@ -250,7 +289,7 @@
       }
     });
 
-    // 7. Mobile Navigation Drawer
+    // 6. Mobile Navigation Drawer
     const menuBtn = document.getElementById("mobile-menu-toggle");
     const drawer = document.getElementById("mobile-drawer");
 
@@ -268,8 +307,7 @@
 
     if (menuBtn && drawer) {
       menuBtn.addEventListener("click", function () {
-        const isOpen = drawer.classList.contains("is-open");
-        setDrawerOpen(!isOpen);
+        setDrawerOpen(!drawer.classList.contains("is-open"));
       });
 
       drawer.querySelectorAll("a").forEach(function (link) {
@@ -286,7 +324,7 @@
       });
     }
 
-    // 8. Active Nav Scrollspy, Scroll Reveal & Back-to-Top
+    // 7. Scrollspy, Reveal Animations & Back-to-Top
     const navLinks = Array.from(document.querySelectorAll(".nav-link, .mobile-nav-link"));
     const sections = Array.from(document.querySelectorAll("main section[id]"));
     const backToTop = document.getElementById("back-to-top");
@@ -327,7 +365,7 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
 
       document.querySelectorAll(".reveal-target").forEach(function (node) {
@@ -339,12 +377,12 @@
       });
     }
 
-    // Initial render pass
+    // Initial render
     renderProfile();
+    renderJourney();
     renderSkills();
     renderProjectFilters();
     renderProjectGrid();
-    renderJourney();
     renderContactInfo();
   });
 })(window);
