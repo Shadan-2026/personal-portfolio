@@ -1,5 +1,7 @@
 # Personal Portfolio Website
 
+**Live Website:** https://shadan-2026.github.io/personal-portfolio/
+
 A responsive personal portfolio website built with semantic **HTML5**, modular **CSS3**, and vanilla **JavaScript**, inspired by the cosmic dark-purple developer portfolio aesthetic (`#11071F` midnight plum canvas, ambient violet radial glows, frosted glassmorphism overlays, and an orbital tech-stack hub).
 
 ## Features
@@ -37,6 +39,14 @@ personal-portfolio/
         └── main.js
 ```
 
-## Customize
+## Run Locally & Customize
 
-Edit `src/js/data/portfolioData.js` to update your name, bio, experience, education, orbital badges, skills, projects, and contact details.
+1. Open `index.html` directly in a browser, or run a local static server from the project root:
+   ```powershell
+   npx serve .
+   ```
+2. Edit `src/js/data/portfolioData.js` to update your name, bio, experience, education, orbital badges, skills, projects, and contact details.
+
+## Deployment
+
+Hosted with **GitHub Pages** from the `main` branch (`/` root). Any commits pushed to `main` automatically redeploy the live site at https://shadan-2026.github.io/personal-portfolio/.
