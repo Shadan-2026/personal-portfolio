@@ -102,7 +102,7 @@
         liveLink.href = item.liveUrl;
         liveLink.target = "_blank";
         liveLink.rel = "noopener noreferrer";
-        liveLink.textContent = "Live Preview ↗";
+        liveLink.textContent = item.repoUrl ? "Live Preview ↗" : "Verify Credential ↗";
         footerEl.appendChild(liveLink);
       }
 

@@ -39,9 +39,9 @@
         "© " + new Date().getFullYear() + " " + p.name + " • Built with HTML, CSS & JavaScript.";
     }
 
-    // 2. Work Experience & Education Switcher + Detail Modal
+    // 2. Education & Certifications Switcher + Detail Modal
     const detailModal = app.modal.createProjectModal();
-    let activeJourneyTab = "experience";
+    let activeJourneyTab = "education";
 
     function renderJourney() {
       const gridEl = document.getElementById("experience-grid");
@@ -55,10 +55,10 @@
       });
 
       const items =
-        activeJourneyTab === "education" ? data.education : data.experience;
+        activeJourneyTab === "certifications" ? data.certifications : data.education;
       if (headingEl) {
         headingEl.textContent =
-          activeJourneyTab === "education" ? "Education" : "Work Experience";
+          activeJourneyTab === "certifications" ? "Certifications" : "Education";
       }
 
       gridEl.replaceChildren();
@@ -267,6 +267,9 @@
       const listEl = document.getElementById("contact-info-list");
       listEl.replaceChildren();
       listEl.appendChild(renderers.createContactItem("Email", c.email, c.email, copyText));
+      if (c.phone) {
+        listEl.appendChild(renderers.createContactItem("Phone", c.phone, c.phone, copyText));
+      }
       listEl.appendChild(renderers.createContactItem("Location", c.location, "", copyText));
       listEl.appendChild(
         renderers.createContactItem("Availability", c.responseTime, "", copyText)

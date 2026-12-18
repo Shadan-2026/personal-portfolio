@@ -216,34 +216,38 @@
     dots.appendChild(el("span"));
     dots.appendChild(el("span"));
 
-    const slug = project.id + ".app";
+    const slug = project.id + ".dev";
     topbar.appendChild(dots);
     topbar.appendChild(el("span", "mockup-url", slug));
     win.appendChild(topbar);
+
+    const meta = project.mockupMeta || {};
 
     if (project.mockupVariant === "workspace") {
       const lanes = el("div", "mockup-lanes");
 
       const lane1 = el("div", "mockup-lane");
-      lane1.appendChild(el("span", "mockup-lane-title", "In Progress"));
-      lane1.appendChild(el("div", "mockup-task-pill", "Auth Token Middleware"));
-      lane1.appendChild(el("div", "mockup-task-pill", "Responsive Grid Tokens"));
+      lane1.appendChild(el("span", "mockup-lane-title", meta.lane1Title || "In Progress"));
+      (meta.lane1Items || ["Core Implementation", "Responsive UI"]).forEach(function (item) {
+        lane1.appendChild(el("div", "mockup-task-pill", item));
+      });
 
       const lane2 = el("div", "mockup-lane");
-      lane2.appendChild(el("span", "mockup-lane-title", "Shipped"));
-      lane2.appendChild(el("div", "mockup-task-pill", "WCAG Keyboard Modal"));
-      lane2.appendChild(el("div", "mockup-task-pill", "Schema Validation UI"));
+      lane2.appendChild(el("span", "mockup-lane-title", meta.lane2Title || "Shipped"));
+      (meta.lane2Items || ["Unit Tests", "GitHub Actions"]).forEach(function (item) {
+        lane2.appendChild(el("div", "mockup-task-pill", item));
+      });
 
       lanes.appendChild(lane1);
       lanes.appendChild(lane2);
       win.appendChild(lanes);
     } else {
       const kpis = el("div", "mockup-kpis");
-      [
-        { label: "Active Users", val: "42.8K" },
-        { label: "P95 Latency", val: "118ms" },
-        { label: "Uptime", val: "99.98%" }
-      ].forEach(function (kpi) {
+      (meta.kpis || [
+        { label: "Status", val: "Shipped" },
+        { label: "Stack", val: "Full-Stack" },
+        { label: "Tests", val: "Passing" }
+      ]).forEach(function (kpi) {
         const box = el("div", "mockup-kpi-box");
         box.appendChild(el("span", "mockup-kpi-label", kpi.label));
         box.appendChild(el("span", "mockup-kpi-val", kpi.val));
@@ -302,12 +306,14 @@
     codeLink.setAttribute("aria-label", project.title + " source code");
     actions.appendChild(codeLink);
 
-    const demoLink = el("a", "showcase-icon-link", "↗");
-    demoLink.href = project.liveUrl;
-    demoLink.target = "_blank";
-    demoLink.rel = "noopener noreferrer";
-    demoLink.setAttribute("aria-label", project.title + " live preview");
-    actions.appendChild(demoLink);
+    if (project.liveUrl && project.liveUrl !== project.repoUrl) {
+      const demoLink = el("a", "showcase-icon-link", "↗");
+      demoLink.href = project.liveUrl;
+      demoLink.target = "_blank";
+      demoLink.rel = "noopener noreferrer";
+      demoLink.setAttribute("aria-label", project.title + " live preview");
+      actions.appendChild(demoLink);
+    }
 
     content.appendChild(actions);
 
