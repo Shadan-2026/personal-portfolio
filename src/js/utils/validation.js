@@ -123,40 +123,95 @@
         return;
       }
 
+      const senderName = formEl.querySelector("#contact-name").value.trim();
+      const senderEmail = formEl.querySelector("#contact-email").value.trim();
+      const senderSubject = formEl.querySelector("#contact-subject").value.trim();
+      const senderMessage = formEl.querySelector("#contact-message").value.trim();
+      const recipientEmail = (options && options.recipientEmail) || "shadan.2805@gmail.com";
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
       }
 
-      global.setTimeout(function () {
-        const senderName = formEl.querySelector("#contact-name").value.trim();
+      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(recipientEmail), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name: senderName,
+          email: senderEmail,
+          _replyto: senderEmail,
+          subject: senderSubject,
+          _subject: "Portfolio Contact: " + senderSubject,
+          _template: "table",
+          message: senderMessage
+        })
+      })
+        .then(function (response) {
+          return response.json().then(function (body) {
+            if (!response.ok || body.success === "false" || body.success === false) {
+              throw new Error(body.message || "Unable to send message right now.");
+            }
+            return body;
+          });
+        })
+        .then(function () {
+          formEl.reset();
+          touched.clear();
+          updateCounter();
+          fields.forEach(function (field) {
+            field.classList.remove("is-valid");
+            field.removeAttribute("aria-invalid");
+            const errorEl = formEl.querySelector("#error-" + field.name);
+            if (errorEl) errorEl.textContent = "";
+          });
 
-        formEl.reset();
-        touched.clear();
-        updateCounter();
-        fields.forEach(function (field) {
-          field.classList.remove("is-valid");
-          field.removeAttribute("aria-invalid");
-          const errorEl = formEl.querySelector("#error-" + field.name);
-          if (errorEl) errorEl.textContent = "";
+          if (feedbackEl) {
+            feedbackEl.hidden = false;
+            feedbackEl.className = "form-feedback is-success";
+            feedbackEl.textContent =
+              "Thank you, " + senderName + "! Your message has been sent to Abdullah Shadan.";
+          }
+
+          if (options && typeof options.onSuccess === "function") {
+            options.onSuccess(senderName);
+          }
+        })
+        .catch(function (err) {
+          const mailtoUrl =
+            "mailto:" +
+            recipientEmail +
+            "?subject=" +
+            encodeURIComponent(senderSubject) +
+            "&body=" +
+            encodeURIComponent(
+              "Name: " + senderName + "\nEmail: " + senderEmail + "\n\n" + senderMessage
+            );
+
+          if (feedbackEl) {
+            feedbackEl.hidden = false;
+            feedbackEl.className = "form-feedback is-error";
+            feedbackEl.textContent =
+              "Could not send directly (" +
+              (err && err.message ? err.message : "network error") +
+              "). ";
+            const fallbackLink = document.createElement("a");
+            fallbackLink.href = mailtoUrl;
+            fallbackLink.textContent = "Send via your email app instead";
+            fallbackLink.style.color = "inherit";
+            fallbackLink.style.textDecoration = "underline";
+            feedbackEl.appendChild(fallbackLink);
+          }
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Message";
+          }
         });
-
-        if (feedbackEl) {
-          feedbackEl.hidden = false;
-          feedbackEl.className = "form-feedback is-success";
-          feedbackEl.textContent =
-            "Thank you, " + senderName + "! Your message has been validated and queued.";
-        }
-
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Send Message";
-        }
-
-        if (options && typeof options.onSuccess === "function") {
-          options.onSuccess(senderName);
-        }
-      }, 350);
     });
   }
 

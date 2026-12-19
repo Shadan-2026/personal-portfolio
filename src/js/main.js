@@ -287,8 +287,9 @@
     }
 
     app.validation.initContactForm(document.getElementById("contact-form"), {
+      recipientEmail: data.contact.email,
       onSuccess: function () {
-        toast.showToast("Message validated and ready to send!");
+        toast.showToast("Message sent successfully!");
       }
     });
 
